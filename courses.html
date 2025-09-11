@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - CURTECH Academy</title>
+    <meta name="description" content="Explore all CURTECH Academy courses. Web Development, Data Analysis, Python Programming, Microsoft Office, and more. Home, in-person, and online tutoring available.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="All Courses - CURTECH Academy">
+    <meta property="og:description" content="Comprehensive tech courses with expert tutors. Join thousands learning web development, data analysis, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://curtech.academy/courses.html">
+    
+    <!-- Additional Course Page Styles -->
+    <style>
+        .courses-hero {
+            background: linear-gradient(135deg, #1e90ff 0%, #4169e1 50%, #87ceeb 100%);
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .courses-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="coursegrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100%" height="100%" fill="url(%23coursegrid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .courses-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .courses-hero-content h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .courses-hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .course-types {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .course-type {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .course-type:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .all-courses, .coming-soon-courses {
+            padding: 100px 0;
+        }
+
+        .coming-soon-courses {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(30, 144, 255, 0.15);
+        }
+
+        .course-card.coming-soon {
+            opacity: 0.9;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .course-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e90ff, #87ceeb);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .course-icon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            filter: blur(15px);
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .course-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .course-status {
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-status.available {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .course-status.coming-soon {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .course-description {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .course-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(30, 144, 255, 0.03);
+            border-radius: 12px;
+            border-left: 4px solid #1e90ff;
+        }
+
+        .course-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .course-info i {
+            color: #1e90ff;
+            width: 18px;
+            font-size: 1rem;
+        }
+
+        .course-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .topic {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1976d2;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .topic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.2);
+        }
+
+        .btn-course {
+            background: linear-gradient(135deg, #25d366, #22c55e);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            margin-top: auto;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-course:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-coming-soon {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            width: 100%;
+            cursor: not-allowed;
+            opacity: 0.7;
+            margin-top: auto;
+        }
+
+        .courses-cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e90ff, #4169e1, #87ceeb);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .courses-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="ctadots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23ctadots)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            min-width: 200px;
+        }
+
+        .course-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1e90ff;
+            color: white;
+            border-color: #1e90ff;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e90ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .courses-hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .courses-hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .course-types {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .course-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .course-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .courses-hero {
+                padding: 120px 0 60px;
+            }
+
+            .courses-hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .course-card {
+                padding: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="curtech-logo.png" alt="CURTECH Logo" class="logo-img">
+                <h2>CURTECH</h2>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Courses Hero Section -->
+    <section class="courses-hero">
+        <div class="container">
+            <div class="courses-hero-content">
+                <h1>Transform Your Future with Tech</h1>
+                <p>Comprehensive tutoring services designed to empower you with in-demand digital skills through personalized learning experiences</p>
+                <div class="course-types">
+                    <span class="course-type">🏠 Home Tutoring</span>
+                    <span class="course-type">👥 In-Person Sessions</span>
+                    <span class="course-type">💻 Online Learning</span>
+                    <span class="course-type">📱 WhatsApp Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Students Trained</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Student Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">WhatsApp Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Filters -->
+    <section class="all-courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Available Courses</h2>
+                <p>Choose from our comprehensive selection of tech courses</p>
+            </div>
+            
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="available">Available Now</button>
+                <button class="filter-btn" data-filter="coming-soon">Coming Soon</button>
+                <button class="filter-btn" data-filter="programming">Programming</button>
+                <button class="filter-btn" data-filter="design">Design & Office</button>
+            </div>
+
+            <div class="courses-grid">
+                <div class="course-card available" data-category="programming available">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <span class="course-status available">Available Now</span>
+                    </div>
+                    <h3>Complete Web Development</h3>
+                    <p class="course-description">Master modern web development from scratch. Build responsive websites using HTML5, CSS3, JavaScript, and popular frameworks like React and Node.js.</p>
+                    <div class="course-details">
+                        <div class="course-info">
+                            <i class="fas fa-clock"></i>
+                            <span>12-16 weeks intensive program</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-users"></i>
+                            <span>Small groups (max 5 students)</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certificate of completion included</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>5+ real-world projects</span>
+                        </div>
+                    </div>
+                    <div class="course-topics">
+                        <span class="topic">HTML5</span>
+                        <span class="topic">CSS3</span>
+                        <span class="topic">JavaScript ES6+</span>
+                        <span class="topic">React.js</span>
+                        <span class="topic">Node.js</span>
+                        <span class="topic">MongoDB</span>
+                        <span class="topic">Git & GitHub</span>
+                    </div>
+                    <a href="https://wa.me/237672797691?text=Hi! I'm interested in the Complete Web Development course. Can you provide more details about schedule and pricing?" target="_blank" class="btn btn-course">
+                        <i class="fab fa-whatsapp"></i> Enroll via WhatsApp
+                    </a>
+                </div>
+
+                <div class="course-card available" data-category="programming available">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span class="course-status available">Available Now</span>
+                    </div>
+                    <h3>Data Analysis & Visualization</h3>
+                    <p class="course-description">Transform raw data into meaningful insights. Learn Excel advanced features, Python pandas, SQL databases, and create stunning visualizations with Power BI and Tableau.</p>
+                    <div class="course-details">
+                        <div class="course-info">
+                            <i class="fas fa-clock"></i>
+                            <span>10-14 weeks comprehensive program</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-users"></i>
+                            <span>Small groups (max 6 students)</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-certificate"></i>
+                            <span>Professional certificate included</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-database"></i>
+                            <span>Real datasets from various industries</span>
+                        </div>
+                    </div>
+                    <div class="course-topics">
+                        <span class="topic">Excel Advanced</span>
+                        <span class="topic">Python Pandas</span>
+                        <span class="topic">SQL & MySQL</span>
+                        <span class="topic">Power BI</span>
+                        <span class="topic">Tableau</span>
+                        <span class="topic">Statistics</span>
+                        <span class="topic">Data Cleaning</span>
+                    </div>
+                    <a href="https://wa.me/237672797691?text=Hi! I want to learn Data Analysis and Visualization. What's the next available start date?" target="_blank" class="btn btn-course">
+                        <i class="fab fa-whatsapp"></i> Enroll via WhatsApp
+                    </a>
+                </div>
+
+                <div class="course-card available" data-category="programming available">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <span class="course-status available">Available Now</span>
+                    </div>
+                    <h3>Python Programming Mastery</h3>
+                    <p class="course-description">From Python basics to advanced programming concepts. Learn automation, web scraping, API development, and build real-world applications.</p>
+                    <div class="course-details">
+                        <div class="course-info">
+                            <i class="fas fa-clock"></i>
+                            <span>14-18 weeks complete program</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-users"></i>
+                            <span>Small groups (max 5 students)</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-certificate"></i>
+                            <span>Industry-recognized certificate</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-robot"></i>
+                            <span>Automation projects included</span>
+                        </div>
+                    </div>
+                    <div class="course-topics">
+                        <span class="topic">Python Fundamentals</span>
+                        <span class="topic">Object-Oriented Programming</span>
+                        <span class="topic">Web Scraping</span>
+                        <span class="topic">APIs & Flask</span>
+                        <span class="topic">Automation</span>
+                        <span class="topic">Testing</span>
+                        <span class="topic">Deployment</span>
+                    </div>
+                    <a href="https://wa.me/237672797691?text=Hello! I'm interested in the Python Programming Mastery course. Can we discuss the curriculum and schedule?" target="_blank" class="btn btn-course">
+                        <i class="fab fa-whatsapp"></i> Enroll via WhatsApp
+                    </a>
+                </div>
+
+                <div class="course-card available" data-category="design available">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <span class="course-status available">Available Now</span>
+                    </div>
+                    <h3>Microsoft Office Professional</h3>
+                    <p class="course-description">Master the complete Microsoft Office suite. From basic document creation to advanced data analysis, presentations, and database management.</p>
+                    <div class="course-details">
+                        <div class="course-info">
+                            <i class="fas fa-clock"></i>
+                            <span>8-10 weeks intensive training</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-users"></i>
+                            <span>Groups (max 8 students)</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-certificate"></i>
+                            <span>Microsoft Office certificate</span>
+                        </div>
+                        <div class="course-info">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business-focused projects</span>
+                        </div>
+                    </div>
+                    <div class="course-topics">
+                        <span class="topic">Word Advanced</span>
+                        <span class="topic">Excel Pro</span>
+                        <span class="topic">PowerPoint</span>
+                        <span class="topic">Access Database</span>
+                        <span class="topic">Teams</span>
+                        <span class="topic">Outlook</span>
+                        <span class="topic">OneNote</span>
+                    </div>
+                    <a href="https://wa.me/237672797691?text=Hi! I need to improve my Microsoft Office skills for work. Can you tell me more about the Professional course?" target="_blank" class="btn btn-course">
+                        <i class="fab fa-whatsapp"></i> Enroll via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon Courses -->
+    <section class="coming-soon-courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Coming Soon</h2>
+                <p>Exciting new courses launching in the next few months</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card coming-soon" data-category="programming coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q1 2025</span>
+                    </div>
+                    <h3>Database Management & SQL</h3>
+                    <p class="course-description">Master database design, SQL querying, and database administration with MySQL, PostgreSQL, and MongoDB.</p>
+                    <div class="course-topics">
+                        <span class="topic">SQL Fundamentals</span>
+                        <span class="topic">MySQL</span>
+                        <span class="topic">PostgreSQL</span>
+                        <span class="topic">MongoDB</span>
+                        <span class="topic">Database Design</span>
+                        <span class="topic">Performance Optimization</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q1 2025
+                    </button>
+                </div>
+
+                <div class="course-card coming-soon" data-category="programming coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q2 2025</span>
+                    </div>
+                    <h3>Machine Learning & AI</h3>
+                    <p class="course-description">Dive into artificial intelligence and machine learning. Learn algorithms, neural networks, and build AI applications.</p>
+                    <div class="course-topics">
+                        <span class="topic">Python for ML</span>
+                        <span class="topic">TensorFlow</span>
+                        <span class="topic">Scikit-learn</span>
+                        <span class="topic">Neural Networks</span>
+                        <span class="topic">Deep Learning</span>
+                        <span class="topic">Computer Vision</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q2 2025
+                    </button>
+                </div>
+
+                <div class="course-card coming-soon" data-category="programming coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q2 2025</span>
+                    </div>
+                    <h3>Mobile App Development</h3>
+                    <p class="course-description">Build mobile applications for iOS and Android using React Native, Flutter, and native development tools.</p>
+                    <div class="course-topics">
+                        <span class="topic">React Native</span>
+                        <span class="topic">Flutter</span>
+                        <span class="topic">iOS Development</span>
+                        <span class="topic">Android Development</span>
+                        <span class="topic">App Store Publishing</span>
+                        <span class="topic">Mobile UI/UX</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q2 2025
+                    </button>
+                </div>
+
+                <div class="course-card coming-soon" data-category="programming coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q3 2025</span>
+                    </div>
+                    <h3>Cybersecurity Fundamentals</h3>
+                    <p class="course-description">Learn ethical hacking, penetration testing, and cybersecurity best practices to protect digital assets.</p>
+                    <div class="course-topics">
+                        <span class="topic">Ethical Hacking</span>
+                        <span class="topic">Penetration Testing</span>
+                        <span class="topic">Network Security</span>
+                        <span class="topic">Security Auditing</span>
+                        <span class="topic">Incident Response</span>
+                        <span class="topic">Risk Assessment</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q3 2025
+                    </button>
+                </div>
+
+                <div class="course-card coming-soon" data-category="design coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q1 2025</span>
+                    </div>
+                    <h3>Graphic Design & Branding</h3>
+                    <p class="course-description">Master Adobe Creative Suite, brand identity design, and create stunning visual content for digital and print media.</p>
+                    <div class="course-topics">
+                        <span class="topic">Adobe Photoshop</span>
+                        <span class="topic">Adobe Illustrator</span>
+                        <span class="topic">Brand Identity</span>
+                        <span class="topic">Logo Design</span>
+                        <span class="topic">Typography</span>
+                        <span class="topic">Print Design</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q1 2025
+                    </button>
+                </div>
+
+                <div class="course-card coming-soon" data-category="design coming-soon">
+                    <div class="course-header">
+                        <div class="course-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <span class="course-status coming-soon">Q3 2025</span>
+                    </div>
+                    <h3>Digital Marketing & Content</h3>
+                    <p class="course-description">Learn social media marketing, content creation, SEO, and digital advertising to grow online presence and drive business results.</p>
+                    <div class="course-topics">
+                        <span class="topic">Social Media Marketing</span>
+                        <span class="topic">Content Strategy</span>
+                        <span class="topic">SEO & SEM</span>
+                        <span class="topic">Google Ads</span>
+                        <span class="topic">Facebook Ads</span>
+                        <span class="topic">Analytics</span>
+                    </div>
+                    <button class="btn btn-coming-soon" disabled>
+                        <i class="fas fa-clock"></i> Coming Q3 2025
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="courses-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Tech Journey?</h2>
+                <p>Join hundreds of students who have transformed their careers with CURTECH Academy. Get personalized attention, practical projects, and lifetime WhatsApp support.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/237672797691?text=Hi CURTECH! I want to know more about your courses. Can you help me choose the right program for my goals?" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Get Course Consultation
+                    </a>
+                    <a href="index.html#contact" class="btn btn-secondary">Visit Contact Page</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CURTECH Academy</h3>
+                    <p>Empowering every African with affordable knowledge and services to digitalize, grow and scale in their finances.</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>💬 WhatsApp Support:</strong> Always available<br>
+                        <strong>📍 Location:</strong> Cameroon, Africa<br>
+                        <strong>🎯 Mission:</strong> Quality tech education for all
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Available Courses</h4>
+                    <ul>
+                        <li><a href="#web-dev">Web Development</a></li>
+                        <li><a href="#data-analysis">Data Analysis</a></li>
+                        <li><a href="#python">Python Programming</a></li>
+                        <li><a href="#office">Microsoft Office</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Learning Options</h4>
+                    <ul>
+                        <li>🏠 Home Tutoring</li>
+                        <li>👥 In-Person Groups</li>
+                        <li>💻 Online Sessions</li>
+                        <li>📱 WhatsApp Support</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#services">All Services</a></li>
+                        <li><a href="index.html#team">Our Team</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CURTECH Academy. All rights reserved. | Transforming Lives Through Technology Education</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Course filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const courseCards = document.querySelectorAll('.course-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    courseCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || category.includes(filter)) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeInUp 0.5s ease forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Add fade in animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Track course page visits
+            window.CURTECH?.trackEvent?.('courses_page_visit', {
+                total_available_courses: document.querySelectorAll('.course-card.available').length,
+                total_coming_soon: document.querySelectorAll('.course-card.coming-soon').length
+            });
+
+            // Enhanced course card interactions
+            courseCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const courseName = this.querySelector('h3').textContent;
+                    window.CURTECH?.trackEvent?.('course_card_hover', {
+                        course_name: courseName,
+                        card_type: this.classList.contains('available') ? 'available' : 'coming-soon'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
