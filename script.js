@@ -757,6 +757,32 @@ document.addEventListener('click', function(event) {
         });
     }
     
+    // Track service request button clicks
+    if (target.matches('.btn-service-request') || target.closest('.btn-service-request')) {
+        const serviceCard = target.closest('.service-card');
+        const serviceName = serviceCard ? serviceCard.querySelector('h3')?.textContent : 'Unknown';
+        
+        trackEvent('whatsapp_service_request_click', {
+            service: serviceName,
+            button_type: 'service_request',
+            conversion_funnel: 'service_page_to_whatsapp',
+            request_type: 'direct_service_inquiry'
+        });
+    }
+    
+    // Track service request button clicks
+    if (target.matches('.btn-service-request') || target.closest('.btn-service-request')) {
+        const serviceCard = target.closest('.service-card');
+        const serviceName = serviceCard ? serviceCard.querySelector('h3')?.textContent : 'Unknown';
+        
+        trackEvent('whatsapp_service_request_click', {
+            service: serviceName,
+            button_type: 'service_request',
+            conversion_funnel: 'service_page_to_whatsapp',
+            request_type: 'direct_service_inquiry'
+        });
+    }
+    
     // Track navigation clicks
     if (target.matches('.nav-link')) {
         trackEvent('navigation_click', {

@@ -479,6 +479,9 @@ body {
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 .service-card::before {
@@ -534,6 +537,52 @@ body {
     position: relative;
     z-index: 2;
     line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.btn-service-request {
+    background: linear-gradient(135deg, #1e90ff, #4169e1);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 25px rgba(30, 144, 255, 0.3);
+    margin-top: auto;
+    justify-content: center;
+    width: 100%;
+}
+
+.btn-service-request:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(30, 144, 255, 0.4);
+    background: linear-gradient(135deg, #4169e1, #1e90ff);
+}
+
+.btn-coming-soon-service {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    cursor: not-allowed;
+    opacity: 0.7;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
 }
 
 .service-card.coming-soon {
