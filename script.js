@@ -947,6 +947,7 @@ document.addEventListener('DOMContentLoaded', function() {
     buttons.forEach(btn => {
         btn.addEventListener('click', function() {
             if (!this.classList.contains('btn-tutoring') && 
+                !this.classList.contains('btn-service-request') &&
                 !this.getAttribute('href')?.startsWith('#') &&
                 !this.getAttribute('href')?.startsWith('http')) {
                 

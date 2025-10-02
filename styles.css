@@ -918,12 +918,50 @@ body {
     background: white;
 }
 
+.team-category {
+    margin-bottom: 80px;
+}
+
+.team-category:last-child {
+    margin-bottom: 0;
+}
+
+.category-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #1e90ff;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #1e90ff, #87ceeb);
+    border-radius: 2px;
+}
+
+.leadership-grid {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.dev-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 .team-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 .team-card {
@@ -1004,7 +1042,7 @@ body {
 }
 
 .team-info h3 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     margin-bottom: 0.8rem;
     color: #333;
     font-weight: 600;
@@ -1015,13 +1053,50 @@ body {
     color: #1e90ff;
     font-weight: 600;
     margin-bottom: 1.5rem;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .team-bio {
     color: #666;
     flex-grow: 1;
-    line-height: 1.6;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Social Media Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9ff, #ffffff);
+    border: 2px solid rgba(30, 144, 255, 0.2);
+    border-radius: 50%;
+    color: #1e90ff;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    background: linear-gradient(135deg, #1e90ff, #4169e1);
+    color: white;
+    border-color: #1e90ff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(30, 144, 255, 0.3);
 }
 
 /* Contact Section */
@@ -1379,6 +1454,25 @@ body {
 
     .team-info {
         padding: 2rem;
+    }
+
+    .team-category {
+        margin-bottom: 60px;
+    }
+
+    .category-title {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+    }
+
+    .social-links {
+        gap: 0.8rem;
+    }
+
+    .social-links a {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
     }
 
     .contact-form {
